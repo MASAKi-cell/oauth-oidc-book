@@ -1,0 +1,12 @@
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.go"
+      run: golangci-lint run --fix ./...
+    format-md:
+      glob: "*.md"
+      run: dprint check
+    test:
+      glob: "*.go"
+      run: go test -short ./...
