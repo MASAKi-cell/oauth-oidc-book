@@ -32,3 +32,10 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Claude Code
+.claude/
+
+# Spec files (fetched by mise run fetch-specs)
+docs/specs/*.txt
+docs/specs/*.html

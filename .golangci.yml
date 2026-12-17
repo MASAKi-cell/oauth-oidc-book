@@ -1,0 +1,19 @@
+version: "2"
+
+linters:
+  default: standard # errcheck, govet, staticcheck, unused など
+  enable:
+    - gosec      # セキュリティ上の問題を検出
+    - bodyclose  # http レスポンスの Body の閉じ忘れ
+    - noctx      # context なしの HTTP リクエスト
+    - errorlint
+    - nolintlint # nolint コメントの書き方をチェック
+  settings:
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

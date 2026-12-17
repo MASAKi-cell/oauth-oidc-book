@@ -1,0 +1,42 @@
+[tools]
+go = "1.23"
+golangci-lint = "latest"
+govulncheck = "latest"
+dprint = "latest"
+
+[tasks.lint]
+description = "Run linters (golangci-lint and govulncheck)"
+run = """
+golangci-lint run ./...
+govulncheck ./...
+"""
+
+[tasks.test]
+description = "Run tests"
+run = "go test -v ./..."
+
+[tasks.fetch-specs]
+description = "Fetch RFC and OIDC specification files"
+run = """
+mkdir -p docs/specs
+cd docs/specs
+
+# RFC documents
+for n in 6749 6750 7009 7515 7517 7519 7523 7636 7662 8252 9207 9449 9700; do
+  echo "Fetching rfc$n.txt..."
+  curl -fsSL -o rfc$n.txt https://www.rfc-editor.org/rfc/rfc$n.txt
+done
+
+# OAuth 2.1 draft (version fixed in spec-map.md)
+echo "Fetching oauth-v2-1.txt (draft-16)..."
+curl -fsSL -o oauth-v2-1.txt https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-16.txt
+
+# OpenID Connect specs
+echo "Fetching oidc-core.html..."
+curl -fsSL -o oidc-core.html https://openid.net/specs/openid-connect-core-1_0.html
+
+echo "Fetching oidc-discovery.html..."
+curl -fsSL -o oidc-discovery.html https://openid.net/specs/openid-connect-discovery-1_0.html
+
+echo "Done!"
+"""
