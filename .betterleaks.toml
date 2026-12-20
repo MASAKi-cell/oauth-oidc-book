@@ -1,0 +1,26 @@
+# betterleaks configuration
+# https://github.com/betterleaks/betterleaks
+
+# 除外するパスのプレフィルター
+prefilter = '''
+!matchesAny(attributes["path"], [
+  `(?i)testdata/`,
+  `_test\.go$`,
+  `docs/specs/`
+])
+'''
+
+# デモ用の値を除外するフィルター
+# このプロジェクトは学習用のため、意図的にデモ用シークレットを含む
+filter = '''
+!containsAny(lower(finding["secret"]), [
+  "demo",
+  "example",
+  "test",
+  "dummy",
+  "sample",
+  "localhost",
+  "changeme",
+  "replaceme"
+])
+'''

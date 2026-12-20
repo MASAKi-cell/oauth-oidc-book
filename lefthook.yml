@@ -10,3 +10,6 @@ pre-commit:
     test:
       glob: "*.go"
       run: go test -short ./...
+    betterleaks:
+      run: betterleaks fs {staged_files} --config .betterleaks.toml
+      stage_fixed: false

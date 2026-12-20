@@ -3,11 +3,16 @@ version: "2"
 linters:
   default: standard # errcheck, govet, staticcheck, unused など有効化
   enable:
-    - gosec      # セキュリティ上の問題を検出
-    - bodyclose  # http レスポンスの Body の閉じ忘れ
-    - noctx      # context なしの HTTP リクエスト
-    - errorlint  # エラー処理違反を検出
-    - nolintlint # nolint コメントの書き方をチェック
+    - gosec       # セキュリティ上の問題を検出
+    - bodyclose   # http レスポンスの Body の閉じ忘れ
+    - noctx       # context なしの HTTP リクエスト
+    - errorlint   # エラー処理違反を検出
+    - nolintlint  # nolint コメントの書き方をチェック
+    - staticcheck # [default]バグ、パフォーマンス問題、非効率な処理、冗長な表現などの問題を検出
+    - unconvert   # 不要な型変換箇所を検出
+    - unparam     # 未使用の関数パラメータ箇所を検出
+    - unused      # [default]使用されていない変数や関数を検出
+
   settings:
     nolintlint:
       require-explanation: true
