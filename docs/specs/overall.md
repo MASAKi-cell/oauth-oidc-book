@@ -1,14 +1,14 @@
-## 構成概要
+## 構成要素 / TODO
 
 - ルーターは不要：Go 1.22 以降の net/http は mux.HandleFunc("POST /token", ...) のようにメソッドとパスを指定できるので、標準ライブラリだけ
 - 外部ライブラリは JWT まわりだけにする：github.com/go-jose/go-jose/v4 や golang-jwt/jwt/v5 を使用。署名検証まで自作すると、本の主題から外れてページを取られる。クライアント側の golang.org/x/oauth2 は中身を隠してしまうので、本書の目的なら使わずに自作する。
 - Mix-Up 攻撃用に認可サーバーを2つ動かす：同じバイナリを -issuer と -port を変えて2回起動。
 - [×] goのリンター導入（`golangci-lint（v2）`）
-  - 使用方法はここら辺
+  - 使用方法はここら辺を参考にする
   - https://speakerdeck.com/sanposhiho/golangci-lintche-di-ru-men
 - [ ] github actions ハッシュ固定
 - [ ] Dependabot でハッシュを自動更新
-- [ ] リポジトリ設定で「Allow auto-merge」が有効になっている必要あり。（Settings → General → Pull Requests → Allow auto-merge）。
+- [ ] https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets ここ見る
 - [ ] govulncheck
   - Go開発者のためのセキュリティに関するベストプラクティスが参考になりそう
   - https://go.dev/doc/security/best-practices
