@@ -3,6 +3,14 @@
     "Markdown": {
       "language_servers": ["dprint"],
       "format_on_save": "on"
+    },
+    "Go": {
+      "format_on_save": "on",
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
     }
-  }
+  },
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true
 }

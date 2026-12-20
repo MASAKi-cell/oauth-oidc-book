@@ -1,12 +1,12 @@
 version: "2"
 
 linters:
-  default: standard # errcheck, govet, staticcheck, unused など
+  default: standard # errcheck, govet, staticcheck, unused など有効化
   enable:
     - gosec      # セキュリティ上の問題を検出
     - bodyclose  # http レスポンスの Body の閉じ忘れ
     - noctx      # context なしの HTTP リクエスト
-    - errorlint
+    - errorlint  # エラー処理違反を検出
     - nolintlint # nolint コメントの書き方をチェック
   settings:
     nolintlint:
