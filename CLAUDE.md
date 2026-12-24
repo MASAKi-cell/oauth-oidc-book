@@ -16,7 +16,7 @@ oauth-oidc-book/
 ├── go.mod
 ├── README.md
 ├── mise.toml            # mise
-├── server/
+├── servers/
 │   ├── authz-server/    # 認可サーバー（OP も兼ねる）
 │   ├── client/          # クライアント（RP）
 │   ├── resource-server/ # リソースサーバー
@@ -52,6 +52,12 @@ oauth-oidc-book/
 
 - ./mise.tomlを参照する
 - 章を実装するときは `implement-chapter` Skill を使用する
+
+## 開発環境
+
+- lefthook: コミット前に lint/test が自動実行
+- golangci-lint v2: `mise run lint` で実行
+- govulncheck: 脆弱性スキャン（CI で自動実行）
 
 ## トークン最適化
 
@@ -95,8 +101,8 @@ rtk gain            # トークン削減統計の確認
 
 - 秘密情報を含む可能性があるファイルは、読まない・開かない・表示しない・要約しない・編集しないこと。
 - 以下のようなファイルは機密扱いとし、アクセスしないこと:
-  - 環境変数ファイル: .env, .env.*
-  - 証明書・鍵ファイル: *.pem, *.key, *.p12 ...
+  - 環境変数ファイル: .env, .env.\*
+  - 証明書・鍵ファイル: _.pem, _.key, \*.p12 ...
   - クラウド認証: ~/.aws/**, ~/.config/gcloud/** ...
 - 実装上必要な場合でも、秘密の値そのものは参照せず、環境変数名だけを前提に進めること。
 - 秘密情報の値をチャットに貼るよう要求しないこと。
